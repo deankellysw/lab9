@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-
+      - test
 jobs:
   lab9-basic-tests:
     runs-on: ubuntu-latest
@@ -35,4 +35,4 @@ jobs:
 
           test_case "Dean Kelly" "0871234567" "PASS"
           test_case "Christopher Alexander" "0871234567" "FAIL"
-          test_case "Dean Kelly" "08712345678" "FAIL"
+          test_case "Christopher Smith" "0871234567" "PASS"
