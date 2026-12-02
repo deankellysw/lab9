@@ -1,0 +1,38 @@
+name: Lab 9 Basic Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x validate-data.sh
+
+      - name: Run and verify output
+        shell: bash
+        run: |
+          test_case() {
+            actual=$(bash validate-data.sh "$1" "$2")
+            expected="$3"
+
+            echo "Script output was: $actual"
+
+            if [ "$actual" = "$expected" ]; then
+              echo "Test Passed!"
+            else
+              echo "Test Failed! Expected $expected"
+              exit 1
+            fi
+          }
+
+          test_case "Dean Kelly" "0871234567" "PASS"
+          test_case "Christopher Alexander" "0871234567" "FAIL"
+          test_case "Dean Kelly" "08712345678" "FAIL"
