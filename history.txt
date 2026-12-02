@@ -1,0 +1,65 @@
+  499  mkdir lab9
+  500  cd lab9
+  501  clear
+  502  git init -b main
+  503  gh repo create lab9 --public
+  504  git remote -v
+  505  gh repo view lab9
+  506  git remote add origin git@github.com:deankellysw/lab9.git
+  507  git remote -v
+  508  gh repo view lab9
+  509  git remote -v
+  510  gh repo view lab9 --json visibility --jq '.visibility'
+  511  clear
+  512  gh label create EPIC --color 5319E7 --description "Large task"
+  513  gh label list
+  514  gh issue create --title "do lab9" --body "Complete Lab 9" --label "EPIC"
+  515  gh issue create --title "create validate-data script" --body "Create a script to validate a name and mobile number" --label "enhancement" --assignee "@me"
+  516  nano validate-data.sh
+  517  bash validate-data.sh "pearse mccarthy" "0831122334"
+  518  bash validate-data.sh "Christopher Alexander" "0871234567"
+  519  bash validate-data.sh "pearse mccarthy" "08712345678"
+  520  bash validate-data.sh "Dean Kelly" "0871234567"
+  521  bash validate-data.sh "Christopher Alexander" "0871234567"
+  522  bash validate-data.sh "Dean Kelly" "08712345678"
+  523  clear
+  524  gh issue create --title "create yaml test script" --body "Create an automated GitHub Actions workflow to test validate-data.sh" --label "enhancement" --assignee "@me"
+  525  mkdir -p .github/workflows
+  526  nano .github/workflows/basictests.yml
+  527  ls -la
+  528  ls -la .github/workflows
+  529  cat .github/workflows/basictests.yml
+  530  git add .
+  531  git commit -m "Add validation script and GitHub Actions workflow"
+  532  git push -u origin main
+  533  clear
+  534  gh issue list
+  535  gh issue close 2
+  536  gh issue close 3
+  537  gh issue list --state all
+  538  gh issue create --title "create lab9 project view" --body "Create a GitHub Project with a table view containing LABEL, TITLE and ASSIGNEE columns." --label "enhancement" --assignee "@me"
+  539  gh issue list
+  540  gh issue list --state all
+  541  gh issue create --title "create test branch" --body "Create the test branch and update GitHub Actions to test both main and test." --label "enhancement" --assignee "@me"
+  542  gh issue list
+  543  gh issue close 4
+  544  git switch main
+  545  git switch -c test
+  546  git branch
+  547  nano validate-data.sh
+  548  git add validate-data.sh
+  549  git commit -m "Increase maximum name length to 20"
+  550  git push -u origin test
+  551  nano .github/workflows/basictests.yml
+  552  test_case "Dean Kelly" "0871234567" "PASS"
+  553  nano .github/workflows/basictests.yml
+  554  git add .github/workflows/basictests.yml
+  555  git commit -m "Update tests for 20 character name limit"
+  556  git push origin test
+  557  git log -2 --oneline
+  558  clear
+  559  history > history.txt
+  560  nano history.txt
+  561  history | grep -n "gh repo create lab9"
+  562  history | sed -n '490,505p'
+  563  history | awk '$1 >= 499' > history.txt
